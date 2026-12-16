@@ -1,0 +1,128 @@
+{
+  "model_terpilih": "Gradient Boosting",
+  "ambang": 0.702751269486585,
+  "cv": [
+    {
+      "Model": "Gradient Boosting",
+      "CV PR-AUC": 0.8443836307817542,
+      "\u00b1 sd": 0.012154518114474648,
+      "CV ROC-AUC": 0.9638271061785811,
+      "CV F1 (ambang 0,5)": 0.7447102235845536,
+      "Waktu (dtk)": 29
+    },
+    {
+      "Model": "Random Forest",
+      "CV PR-AUC": 0.8252243902457049,
+      "\u00b1 sd": 0.01878490623901749,
+      "CV ROC-AUC": 0.9630173897211274,
+      "CV F1 (ambang 0,5)": 0.6859374380776203,
+      "Waktu (dtk)": 149
+    },
+    {
+      "Model": "Regresi Logistik",
+      "CV PR-AUC": 0.7674428841675417,
+      "\u00b1 sd": 0.02230563373693872,
+      "CV ROC-AUC": 0.9444714003437559,
+      "CV F1 (ambang 0,5)": 0.6256865520188344,
+      "Waktu (dtk)": 11
+    }
+  ],
+  "parameter_terbaik": {
+    "Gradient Boosting": "{'min_samples_leaf': 20, 'max_leaf_nodes': 31, 'learning_rate': 0.1, 'l2_regularization': 0.0}",
+    "Random Forest": "{'min_samples_leaf': 1, 'max_features': 0.3, 'max_depth': None}",
+    "Regresi Logistik": "{'C': 3}"
+  },
+  "uji": [
+    {
+      "Model": "Baseline: Dummy (prior)",
+      "PR-AUC": 0.09314641744548287,
+      "ROC-AUC": 0.5,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "Precision@100": 0.13,
+      "Ambang": NaN
+    },
+    {
+      "Model": "Baseline: Aturan rasio > 1,5",
+      "PR-AUC": 0.33525080151414194,
+      "ROC-AUC": 0.7393757274046432,
+      "Precision": 0.3138075313807531,
+      "Recall": 0.5016722408026756,
+      "F1": 0.3861003861003861,
+      "Precision@100": 0.53,
+      "Ambang": NaN
+    },
+    {
+      "Model": "Regresi Logistik",
+      "PR-AUC": 0.7871384473396925,
+      "ROC-AUC": 0.9490733453662673,
+      "Precision": 0.782608695652174,
+      "Recall": 0.6622073578595318,
+      "F1": 0.717391304347826,
+      "Precision@100": 0.92,
+      "Ambang": 0.8841677696471933
+    },
+    {
+      "Model": "Random Forest",
+      "PR-AUC": 0.8447153874242463,
+      "ROC-AUC": 0.9651282357658473,
+      "Precision": 0.7793103448275862,
+      "Recall": 0.7558528428093646,
+      "F1": 0.767402376910017,
+      "Precision@100": 0.98,
+      "Ambang": 0.31
+    },
+    {
+      "Model": "Gradient Boosting",
+      "PR-AUC": 0.863587896680318,
+      "ROC-AUC": 0.9656038851593943,
+      "Precision": 0.8145454545454546,
+      "Recall": 0.7491638795986622,
+      "F1": 0.7804878048780488,
+      "Precision@100": 0.99,
+      "Ambang": 0.702751269486585
+    }
+  ],
+  "isolation_forest": [
+    {
+      "k": 50,
+      "IF precision@k": 0.34,
+      "Gradient Boosting precision@k": 1.0,
+      "Acak (baseline)": 0.09314641744548287
+    },
+    {
+      "k": 100,
+      "IF precision@k": 0.24,
+      "Gradient Boosting precision@k": 0.99,
+      "Acak (baseline)": 0.09314641744548287
+    },
+    {
+      "k": 200,
+      "IF precision@k": 0.235,
+      "Gradient Boosting precision@k": 0.925,
+      "Acak (baseline)": 0.09314641744548287
+    },
+    {
+      "k": 299,
+      "IF precision@k": 0.2408026755852843,
+      "Gradient Boosting precision@k": 0.7859531772575251,
+      "Acak (baseline)": 0.09314641744548287
+    }
+  ],
+  "n_latih": 12837,
+  "n_uji": 3210,
+  "proporsi_positif_uji": 0.09314641744548287,
+  "metode_alasan": "SHAP",
+  "log_pembersihan": {
+    "duplikat_persis_dibuang": 161,
+    "jenis_kelamin_dinormalkan": 220,
+    "kode_rs_diisi": 51,
+    "usia_tidak_valid": 25,
+    "jarak_sentinel": 24,
+    "los_diperbaiki": 20,
+    "penunjang_diisi_dari_total": 203,
+    "total_tagihan_diperbaiki": 23
+  },
+  "catatan": "DATA DUMMY - hasil membuktikan pipeline berfungsi, bukan kinerja dunia nyata"
+}
