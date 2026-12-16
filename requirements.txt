@@ -1,0 +1,10 @@
+# Mendukung Python 3.11, 3.12, 3.13, dan 3.14.
+# Versi scikit-learn HARUS sama dengan versi saat model dilatih di Colab (1.7.2),
+# karena model joblib tidak dapat dimuat oleh versi scikit-learn lain.
+scikit-learn==1.7.2
+numpy==2.3.5
+pandas==2.3.3
+joblib>=1.3
+streamlit==1.68.0
+plotly==7.2.0
+shap==0.54.1
